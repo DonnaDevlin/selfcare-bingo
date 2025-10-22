@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'>
+    <title>Self-Compassion Bingo</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 20px; }
+        h1 { margin-bottom: 30px; }
+        .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; max-width: 600px; margin: auto; }
+        .cell {
+            background-color: #f0f0f0;
+            padding: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .revealed {
+            background-color: #d0f0d0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Self-Compassion Bingo</h1>
+    <div class='grid' id='bingoGrid'></div>
+
+    <script>
+        const activities = [
+            "Gave myself a compliment", "Took a mindful breath", "Said ‘no’ without guilt", "Let go of a mistake", "Took a break without apology",
+            "Spoke kindly to myself", "Did something just for fun", "Accepted a compliment", "Practiced gratitude", "Asked for help",
+            "Let myself rest", "Reframed a negative thought", "Smiled at myself in the mirror", "Wrote down 3 strengths", "Ate without distraction",
+            "Celebrated a small win", "Gave myself permission to feel", "Listened to my body", "Did something imperfectly", "Said ‘I am enough’",
+            "Encouraged someone else", "Took a moment of silence", "Stretched with care", "Wrote a kind note to myself", "Let go of comparison"
+        ];
+
+        const grid = document.getElementById('bingoGrid');
+
+        activities.forEach((activity, index) => {
+            const cell = document.createElement('div');
+            cell.className = 'cell';
+            cell.textContent = index + 1;
+            cell.dataset.index = index;
+            cell.dataset.revealed = "false";
+            cell.onclick = function() {
+                if (cell.dataset.revealed === "false") {
+                    cell.textContent = activity;
+                    cell.classList.add('revealed');
+                    cell.dataset.revealed = "true";
+                } else {
+                    cell.textContent = parseInt(cell.dataset.index) + 1;
+                    cell.classList.remove('revealed');
+                    cell.dataset.revealed = "false";
+                }
+            };
+            grid.appendChild(cell);
+        });
+    </script>
+</body>
+</html>
